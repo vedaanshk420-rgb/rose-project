@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Rose For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #4b001c, #15000b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Georgia, serif;
+    color: white;
+}
+
+h1 {
+    color: #ffb6c9;
+    font-size: 30px;
+    text-align: center;
+    text-shadow: 0 0 15px #ff1744;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 8px pink; }
+    to { text-shadow: 0 0 25px red; }
+}
+
+.rose {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    margin-top: 30px;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.flower {
+    position: absolute;
+    top: 30px;
+    left: 50px;
+    width: 100px;
+    height: 100px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.petal {
+    position: absolute;
+    width: 55px;
+    height: 75px;
+    background: linear-gradient(135deg, #ff5277, #a00027, #590016);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: inset 3px 4px 10px #ff8ca5;
+}
+
+.p1 { top: 0; left: 22px; transform: rotate(0deg); }
+.p2 { top: 12px; left: 0; transform: rotate(-55deg); }
+.p3 { top: 12px; left: 45px; transform: rotate(55deg); }
+.p4 { top: 30px; left: 10px; transform: rotate(-110deg); }
+.p5 { top: 30px; left: 35px; transform: rotate(110deg); }
+.p6 {
+    top: 23px;
+    left: 23px;
+    width: 45px;
+    height: 50px;
+    background: radial-gradient(circle, #ff9ab0, #c90035);
+    border-radius: 50%;
+}
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 170px;
+    background: linear-gradient(to right, #064b20, #30a34a);
+    top: 115px;
+    left: 96px;
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+    width: 48px;
+    height: 24px;
+    background: linear-gradient(45deg, #075b2c, #36b45a);
+    border-radius: 100% 0 100% 0;
+}
+
+.l1 { top: 165px; left: 53px; transform: rotate(15deg); }
+.l2 { top: 200px; left: 98px; transform: rotate(80deg); }
+
+.message {
+    text-align: center;
+    margin-top: 0px;
+    padding: 15px;
+    animation: glow 3s infinite alternate;
+}
+
+.message p {
+    color: #ffd5df;
+    font-size: 18px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+button {
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: 1px solid pink;
+    border-radius: 30px;
+    color: white;
+    background: #c90035;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff1744;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.particle {
+    position: absolute;
+    top: -30px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>A Rose For Someone Special ❤️</h1>
+
+<div class="rose">
+    <div class="flower">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+    </div>
+    <div class="stem"></div>
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+</div>
+
+<div class="message">
+    <h2>For You, My Beautiful Girl 🌷</h2>
+    <p>
+        Just like this rose,<br>
+        You make my world more beautiful.<br>
+        This little flower is a reminder<br>
+        that someone is thinking of you. ❤️
+    </p>
+
+    <button onclick="showLove()">
+        Open My Heart 💌
+    </button>
+</div>
+
+<script>
+function showLove() {
+    alert("You are my favourite feeling. ❤️🌹\nStay beautiful, always!");
+}
+
+for (let i = 0; i < 25; i++) {
+    let petal = document.createElement("div");
+    petal.className = "particle";
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (4 + Math.random() * 6) + "s";
+    petal.style.animationDelay = Math.random() * 5 + "s";
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
